@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockRoom | Shop Management</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- AUTHENTICATION -->
+
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+
+    <div class="brand auth-brand">
+      <div class="brand-icon">S</div>
+      <span>StockRoom</span>
+    </div>
+
+    <div class="auth-heading">
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authSubtitle">Sign in to manage your shop.</p>
+    </div>
+
+    <form id="authForm">
+
+      <div id="registerFields" class="hidden">
+
+        <label for="ownerName">Shopkeeper's name</label>
+        <input type="text" id="ownerName" placeholder="Enter your full name">
+
+        <label for="shopName">Shop name</label>
+        <input type="text" id="shopName" placeholder="Enter your shop name">
+
+        <label for="shopPhone">Phone number</label>
+        <input type="tel" id="shopPhone" placeholder="Enter phone number">
+
+        <label for="shopAddress">Shop address</label>
+        <textarea id="shopAddress" placeholder="Enter shop address"></textarea>
+
+        <label for="shopCategory">Shop category</label>
+        <select id="shopCategory">
+          <option value="">Select category</option>
+          <option>Grocery</option>
+          <option>Clothing</option>
+          <option>Electronics</option>
+          <option>Stationery</option>
+          <option>Cosmetics</option>
+          <option>General Store</option>
+          <option>Other</option>
+        </select>
+
+      </div>
+
+      <label for="authEmail">Email address</label>
+      <input type="email" id="authEmail" placeholder="you@example.com" required>
+
+      <label for="authPassword">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="authPassword" placeholder="Enter password" required>
+        <button type="button" id="togglePassword">Show</button>
+      </div>
+
+      <div id="confirmPasswordField" class="hidden">
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password">
+      </div>
+
+      <button type="submit" class="primary-btn auth-submit" id="authSubmit">
+        Sign in
+      </button>
+
+      <p id="authMessage" class="form-message"></p>
+
+    </form>
+
+    <p class="auth-switch">
+      <span id="switchText">Don't have an account?</span>
+      <button type="button" id="switchAuth">Create account</button>
+    </p>
+
+    <p class="auth-note">
+      Local demo account · Data stays in this browser
+    </p>
+
+  </div>
+</div>
+
+
+<!-- MAIN APPLICATION -->
+
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <span>StockRoom</span>
+    </div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="navigation">
+
+      <button class="nav-item active" data-page="dashboard">
+        <span>▦</span> Dashboard
+      </button>
+
+      <button class="nav-item" data-page="inventory">
+        <span>▤</span> Inventory
+      </button>
+
+      <button class="nav-item" data-page="billing">
+        <span>▧</span> Billing
+      </button>
+
+      <button class="nav-item" data-page="sales">
+        <span>◷</span> Sales History
+      </button>
+
+      <button class="nav-item" data-page="reports">
+        <span>▥</span> Reports
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="sidebar-label">PREFERENCES</div>
+
+      <button class="nav-item" data-page="settings">
+        <span>⚙</span> Settings
+      </button>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="sidebarAvatar">S</div>
+        <div class="profile-info">
+          <strong id="sidebarOwner">Shopkeeper</strong>
+          <span id="sidebarShop">My Shop</span>
+        </div>
+        <button id="logoutBtn" class="logout-btn" title="Log out">↗</button>
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+        <p class="breadcrumb">Workspace / <span id="breadcrumbPage">Dashboard</span></p>
+        <h1 id="pageHeading">Dashboard</h1>
+      </div>
+
+      <div class="topbar-right">
+        <div class="today-date" id="todayDate"></div>
+        <div class="topbar-avatar" id="topbarAvatar">S</div>
+      </div>
+
+    </header>
+
+
+    <!-- DASHBOARD PAGE -->
+
+    <section class="page active" id="dashboardPage">
+
+      <div class="welcome-section">
+        <div>
+          <h2>Good to see you, <span id="welcomeOwner">Shopkeeper</span>.</h2>
+          <p>Here's what's happening with your shop today.</p>
+        </div>
+        <button class="primary-btn" data-go="billing">+ Create bill</button>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>Total products</span>
+            <span class="stat-icon purple">▤</span>
+          </div>
+          <h2 id="totalProducts">0</h2>
+          <p>Different products in inventory</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>Stock units</span>
+            <span class="stat-icon blue">▦</span>
+          </div>
+          <h2 id="stockUnits">0</h2>
+          <p>Total available quantity</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>Today's sales</span>
+            <span class="stat-icon green">₹</span>
+          </div>
+          <h2 id="todaySales">₹0.00</h2>
+          <p>Revenue from today's bills</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>Low stock items</span>
+            <span class="stat-icon orange">!</span>
+          </div>
+          <h2 id="lowStockCount">0</h2>
+          <p>Products needing restocking</p>
+        </div>
+
+      </div>
+
+
+      <div class="dashboard-grid">
+
+        <div class="content-card">
+
+          <div class="card-heading">
+            <div>
+              <h3>Recent sales</h3>
+              <p>Your latest transactions</p>
+            </div>
+            <button class="text-btn" data-go="sales">View all →</button>
+          </div>
+
+          <div id="recentSales" class="table-container">
+            <div class="empty-state">No sales recorded yet.</div>
+          </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+          <div class="card-heading">
+            <div>
+              <h3>Low stock alerts</h3>
+              <p>Items running low</p>
+            </div>
+            <button class="text-btn" data-go="inventory">View inventory →</button>
+          </div>
+
+          <div id="lowStockList">
+            <div class="empty-state">Everything looks good.</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- INVENTORY PAGE -->
+
+    <section class="page" id="inventoryPage">
+
+      <div class="section-toolbar">
+        <div>
+          <h2>Product inventory</h2>
+          <p>Manage your products, prices and available stock.</p>
+        </div>
+
+        <button class="primary-btn" id="addProductBtn">+ Add product</button>
+      </div>
+
+      <div class="content-card">
+
+        <div class="table-toolbar">
+
+          <input type="search" id="inventorySearch" placeholder="Search products...">
+
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+          </select>
+
+        </div>
+
+        <div class="table-container">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Cost price</th>
+                <th>Selling price</th>
+                <th>Stock status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="inventoryTable">
+              <tr>
+                <td colspan="7" class="empty-state">No products added yet.</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BILLING PAGE -->
+
+    <section class="page" id="billingPage">
+
+      <div class="section-toolbar">
+        <div>
+          <h2>Create a bill</h2>
+          <p>Add products and prepare a customer invoice.</p>
+        </div>
+      </div>
+
+      <div class="billing-layout">
+
+        <div class="content-card billing-products">
+
+          <h3>Select products</h3>
+
+          <input type="search" id="billingSearch" placeholder="Search products to add...">
+
+          <div id="billingProductList" class="billing-product-list">
+            <div class="empty-state">Add inventory products to begin.</div>
+          </div>
+
+        </div>
+
+
+        <div class="content-card bill-panel">
+
+          <div class="bill-heading">
+            <div>
+              <h3>Current bill</h3>
+              <p id="billNumber">New invoice</p>
+            </div>
+            <button class="text-btn" id="clearCartBtn">Clear all</button>
+          </div>
+
+          <div id="cartItems" class="cart-items">
+            <div class="empty-state">Your cart is empty.</div>
+          </div>
+
+          <div class="bill-summary">
+
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="billSubtotal">₹0.00</strong>
+            </div>
+
+            <div class="summary-line">
+              <span>Discount (₹)</span>
+              <input type="number" id="billDiscount" min="0" value="0">
+            </div>
+
+            <div class="summary-line total-line">
+              <span>Total amount</span>
+              <strong id="billTotal">₹0.00</strong>
+            </div>
+
+          </div>
+
+          <button class="primary-btn full-btn" id="completeSaleBtn">
+            Complete sale
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SALES HISTORY PAGE -->
+
+    <section class="page" id="salesPage">
+
+      <div class="section-toolbar">
+        <div>
+          <h2>Sales history</h2>
+          <p>Review and print your previous bills.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+
+        <div class="table-toolbar">
+          <input type="search" id="salesSearch" placeholder="Search invoice number...">
+        </div>
+
+        <div class="table-container">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice number</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Subtotal</th>
+                <th>Discount</th>
+                <th>Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="salesTable">
+              <tr>
+                <td colspan="7" class="empty-state">No sales yet.</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- REPORTS PAGE -->
+
+    <section class="page" id="reportsPage">
+
+      <div class="section-toolbar">
+        <div>
+          <h2>Business reports</h2>
+          <p>Understand your shop's sales and inventory.</p>
+        </div>
+
+        <button class="secondary-btn" id="exportReportBtn">↓ Export CSV</button>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>Total sales</span>
+            <span class="stat-icon green">₹</span>
+          </div>
+          <h2 id="reportTotalSales">₹0.00</h2>
+          <p>All recorded transactions</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>Total bills</span>
+            <span class="stat-icon purple">▤</span>
+          </div>
+          <h2 id="reportTotalBills">0</h2>
+          <p>Invoices generated</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>Inventory cost</span>
+            <span class="stat-icon blue">₹</span>
+          </div>
+          <h2 id="reportInventoryCost">₹0.00</h2>
+          <p>Cost of current stock</p>
+        </div>
+
+      </div>
+
+      <div class="content-card report-card">
+        <h3>Sales overview</h3>
+        <p>Sales performance from your recorded bills.</p>
+        <div id="salesOverview" class="report-overview">
+          No sales data available yet.
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- SETTINGS PAGE -->
+
+    <section class="page" id="settingsPage">
+
+      <div class="section-toolbar">
+        <div>
+          <h2>Shop settings</h2>
+          <p>Manage your shop profile and preferences.</p>
+        </div>
+      </div>
+
+      <div class="content-card settings-card">
+
+        <h3>Shop information</h3>
+        <p>Update the details displayed on your invoices.</p>
+
+        <form id="settingsForm">
+
+          <label for="settingsOwner">Shopkeeper's name</label>
+          <input type="text" id="settingsOwner" required>
+
+          <label for="settingsShop">Shop name</label>
+          <input type="text" id="settingsShop" required>
+
+          <label for="settingsPhone">Phone number</label>
+          <input type="tel" id="settingsPhone">
+
+          <label for="settingsAddress">Shop address</label>
+          <textarea id="settingsAddress"></textarea>
+
+          <label for="settingsCategory">Shop category</label>
+          <select id="settingsCategory">
+            <option>Grocery</option>
+            <option>Clothing</option>
+            <option>Electronics</option>
+            <option>Stationery</option>
+            <option>Cosmetics</option>
+            <option>General Store</option>
+            <option>Other</option>
+          </select>
+
+          <button type="submit" class="primary-btn">Save changes</button>
+
+          <p id="settingsMessage" class="form-message"></p>
+
+        </form>
+
+        <div class="settings-divider"></div>
+
+        <h3>Data management</h3>
+        <p>Keep a backup of your shop's information.</p>
+
+        <div class="settings-actions">
+          <button class="secondary-btn" id="backupBtn">↓ Download backup</button>
+          <button class="secondary-btn" id="restoreBtn">↑ Restore backup</button>
+          <input type="file" id="restoreFile" accept=".json" hidden>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- PRODUCT MODAL -->
+
+<div class="modal-overlay hidden" id="productModal">
+
+  <div class="modal">
+
+    <div class="modal-heading">
+      <div>
+        <h2 id="productModalTitle">Add product</h2>
+        <p>Enter your product details below.</p>
+      </div>
+      <button class="close-modal" data-close="productModal">×</button>
+    </div>
+
+    <form id="productForm">
+
+      <input type="hidden" id="editProductId">
+
+      <label for="productName">Product name</label>
+      <input type="text" id="productName" placeholder="e.g. Milk 1L" required>
+
+      <label for="productCategory">Category</label>
+      <input type="text" id="productCategory" placeholder="e.g. Grocery" required>
+
+      <div class="form-grid">
+
+        <div>
+          <label for="productQuantity">Quantity</label>
+          <input type="number" id="productQuantity" min="0" required>
+        </div>
+
+        <div>
+          <label for="productThreshold">Low stock limit</label>
+          <input type="number" id="productThreshold" min="0" value="5">
+        </div>
+
+        <div>
+          <label for="productCost">Cost price (₹)</label>
+          <input type="number" id="productCost" min="0" step="0.01" required>
+        </div>
+
+        <div>
+          <label for="productSelling">Selling price (₹)</label>
+          <input type="number" id="productSelling" min="0" step="0.01" required>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" data-close="productModal">Cancel</button>
+        <button type="submit" class="primary-btn">Save product</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- CONFIRMATION / MESSAGE MODAL -->
+
+<div class="modal-overlay hidden" id="messageModal">
+  <div class="modal message-modal">
+    <h2 id="messageTitle">Notice</h2>
+    <p id="messageText"></p>
+    <div class="modal-actions">
+      <button class="primary-btn" id="messageOkBtn">Okay</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
